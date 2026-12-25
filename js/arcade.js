@@ -375,7 +375,7 @@
     } else {
       message(state.tasks.some(function (t) { return !t.done; })
         ? "Finish a task and its outline turns into a petal."
-        : "Add a task to start the flower.");
+        : state.game.done ? "Add a task to grow the next petal." : "Add a task to start the flower.");
     }
     App.setGame(Game.markSeen(state.game));
   }
