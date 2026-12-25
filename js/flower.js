@@ -62,11 +62,19 @@
     return Math.abs((a - b + 540) % 360 - 180);
   }
 
+  // 0 to 1 with a soft start and a soft landing.
+  function ease(x) {
+    x = Math.max(0, Math.min(1, x));
+    return x * x * (3 - 2 * x);
+  }
+
   function makeSlots() {
     function slot(piece, angle, over, n) {
       return {
         n: n, ring: piece.layer, over: over, angle: angle, length: piece.length * SIZE, piece: piece,
-        state: "", grow: 0, speed: 0, ink: 0, fade: 0, bend: 0, bendSpeed: 0, glow: 0
+        state: "", grow: 0, wait: 0, ink: 0, fade: 0, bend: 0, speed: 0, glow: 0,
+        // Outer petals are longer, so they are softer and swing slower.
+        give: [3.5, 5, 7, 9][piece.layer], beat: [10.5, 8.8, 7.4, 6.2][piece.layer] * (0.88 + 0.24 * chance(n))
       };
     }
     var slots = PIECES.map(function (p, n) { return slot(p, p.angle, false, n); });
@@ -95,6 +103,10 @@
     var view = { k: 1, w: 0, h: 0, cx: 0, cy: 0 };
     var running = true;
     var last = 0;
+    var clock = 0;
+    var spare = 0;
+    var gust = { start: 1.2, length: 2.4, power: 0.8 };
+    var stem = { at: 0, speed: 0 };
     var pictures = null;
 
     /* ---------- Which task has which petal ---------- */
@@ -108,11 +120,17 @@
     }
 
     function drop(slot) {
-      if (slot.grow > 0.3 && !App.calm()) {
-        falling.push({ slot: slot, x: 0, y: 0, turn: 0, down: -1, side: Math.cos(slot.angle * RAD) * 1.6, left: 1, length: slot.length * zoom, phase: slot.n });
+      if (slot.grow > 0.5 && !App.calm()) {
+        // They come loose one at a time, the outer layer first.
+        falling.push({
+          slot: slot, age: -(3 - slot.ring) * 0.6 - chance(slot.n + 40) * 1.5, x: 0, y: 0, length: slot.length * zoom,
+          swing: chance(slot.n + 7) * 6.28, rate: 2.3 + 1.6 * chance(slot.n + 21), heavy: 0.75 + 0.5 * chance(slot.n + 63),
+          lie: (chance(slot.n + 11) - 0.5) * 70
+        });
+        falling.sort(function (a, b) { return b.slot.ring - a.slot.ring || a.slot.n - b.slot.n; });
       }
       slot.state = "";
-      slot.grow = slot.speed = slot.ink = 0;
+      slot.grow = slot.ink = slot.wait = 0;
     }
 
     function plan() {
@@ -152,7 +170,9 @@
         // Fill a layer evenly, jumping round it, before starting the next one.
         var ring = free[0].ring;
         var inRing = free.filter(function (s) { return s.ring === ring; });
-        inRing[Math.floor(chance(short + ring * 40) * inRing.length)].state = "petal";
+        var next = inRing[Math.floor(chance(short + ring * 40) * inRing.length)];
+        next.state = "petal";
+        next.wait = (petals - real.length - short) * 0.03;
       }
 
       // A new open task gets the nearest free place in the layer being filled.
@@ -326,18 +346,54 @@
       return id;
     }
 
-    function move(slot, wind, t, isHot) {
+    /* ---------- Movement ---------- */
+
+    // Wind comes in single gusts with quiet between them, never on a loop. A gust
+    // crosses the page from left to right, so it reaches each petal in turn.
+    function windAt(x, t) {
+      var u = (t - gust.start - (x + 320) / 1100) / gust.length;
+      var blow = u > 0 && u < 1 ? Math.pow(Math.sin(Math.PI * Math.pow(u, 0.55)), 2) * gust.power : 0;
+      // A little uneven air in the quiet moments.
+      var i = Math.floor(t * 0.6);
+      var air = chance(i + 300) + (chance(i + 301) - chance(i + 300)) * ease(t * 0.6 - i) - 0.5;
+      return blow + air * 0.3;
+    }
+
+    function moveStem(step) {
+      if (clock > gust.start + gust.length + 1) {
+        gust = { start: clock + 1.5 + Math.random() * 4.5, length: 1.8 + Math.random() * 1.4, power: 0.45 + Math.random() * 0.55 };
+      }
+      stem.speed += ((windAt(0, clock) - stem.at) * 9 - stem.speed * 2.1) * step;
+      stem.at += stem.speed * step;
+    }
+
+    function move(slot, step, isHot) {
       var a = slot.angle * RAD;
-      var real = slot.state === "petal" ? 1 : 0;
-      slot.speed = (slot.speed + (real - slot.grow) * 0.05) * 0.78;
-      slot.grow += slot.speed;
-      slot.ink += ((slot.state ? 1 : 0) - slot.ink) * 0.07;
-      slot.fade += ((slot.state === "outline" ? 1 : 0) - slot.fade) * 0.12;
-      slot.glow += ((isHot ? 1 : 0) - slot.glow) * 0.22;
-      var push = slot.near ? pointer.dx * Math.sin(a) + pointer.dy * Math.cos(a) : 0;
-      var rest = wind * 1.5 * Math.cos(a + 0.5) + Math.sin(t * 1.9 + slot.n * 1.3) * 0.9;
-      slot.bendSpeed = (slot.bendSpeed + push * 0.55 + (rest - slot.bend) * 0.045) * 0.90;
-      slot.bend = Math.max(-26, Math.min(26, slot.bend + slot.bendSpeed));
+      var real = slot.state === "petal";
+      if (real && slot.wait > 0) slot.wait -= step;
+      else {
+        var before = slot.grow;
+        slot.grow = Math.max(0, Math.min(1, slot.grow + (real ? step / 1.25 : -step / 0.6)));
+        if (before < 0.8 && slot.grow >= 0.8) makeRoom(slot);
+      }
+      slot.ink = slot.state ? Math.min(1, slot.ink + step / 0.7) : 0;
+      slot.fade += ((slot.state === "outline" || (real && slot.grow < 0.6 && slot.fade > 0.02) ? 1 : 0) - slot.fade) * Math.min(1, step * 7);
+      slot.glow += ((isHot ? 1 : 0) - slot.glow) * Math.min(1, step * 12);
+
+      // Each petal is a damped spring. Wind and the pointer push it, it swings back.
+      var lean = (windAt(Math.cos(a) * lengthOf(slot), clock) - stem.speed * 0.25) * slot.give * (0.95 * Math.sin(a) + 0.3 * Math.cos(a));
+      if (slot.near) slot.speed += (pointer.dx * Math.sin(a) + pointer.dy * Math.cos(a)) * slot.give * 0.75;
+      slot.speed += ((lean - slot.bend) * slot.beat * slot.beat - slot.speed * slot.beat * 0.62) * step;
+      slot.bend = Math.max(-24, Math.min(24, slot.bend + slot.speed * step));
+    }
+
+    // A petal that has just opened nudges the ones beside it.
+    function makeRoom(slot) {
+      slots.forEach(function (s) {
+        var side = (s.angle - slot.angle + 540) % 360 - 180;
+        if (s === slot || s.state !== "petal" || s.ring !== slot.ring || Math.abs(side) > 50) return;
+        s.speed -= (side > 0 ? 1 : -1) * (50 - Math.abs(side)) * 0.7;
+      });
     }
 
     function rest(slot, isHot) {
@@ -345,13 +401,12 @@
       slot.ink = slot.state ? 1 : 0;
       slot.fade = slot.state === "outline" ? 1 : 0;
       slot.glow = isHot ? 1 : 0;
-      slot.bend = 0;
+      slot.bend = slot.speed = slot.wait = 0;
     }
 
     function drawSlot(slot) {
       if (!slot.state && slot.fade < 0.02 && slot.grow < 0.02) return;
-      var grow = Math.max(0, Math.min(1.12, slot.grow));
-      var length = lengthOf(slot) * (1 + 0.05 * slot.glow);
+      var length = lengthOf(slot) * (1 + 0.025 * slot.glow);
       pen.save();
       pen.rotate((90 - slot.angle) * RAD);
       if (slot.fade > 0.02) {
@@ -362,18 +417,24 @@
         pen.strokeStyle = "#fbe60a";
         pen.lineWidth = 1.6 + slot.glow;
         // A new outline is drawn on as one line, then settles into dashes.
-        pen.setLineDash(slot.ink < 0.96 ? [length * 2.3 * slot.ink, 2000] : [7, 5]);
+        pen.setLineDash(slot.ink < 1 ? [length * 2.3 * ease(slot.ink), 2000] : [7, 5]);
         pen.stroke();
         pen.setLineDash([]);
         pen.globalAlpha = 1;
       }
-      if (grow > 0.02) {
-        petal(slot.piece, length * grow, 0.35 + 0.65 * grow, slot.bend);
-        if (slot.glow > 0.03 && grow > 0.9) {
-          edge(slot.piece, length * grow, slot.bend);
+      if (slot.grow > 0.01) {
+        // It comes out of the middle as a thin folded blade standing up, then
+        // lies down into its place while it opens to full width.
+        var out = 1 - Math.pow(1 - Math.min(1, slot.grow / 0.75), 3);
+        var wide = 0.10 + 0.90 * ease((slot.grow - 0.22) / 0.78);
+        var up = Math.max(-40, Math.min(40, ((90 - slot.angle + 540) % 360 - 180) * 0.4)) * (1 - ease(slot.grow / 0.9));
+        pen.rotate(-up * RAD);
+        petal(slot.piece, length * out, wide, slot.bend + up * 0.35);
+        if (slot.glow > 0.03 && slot.grow === 1) {
+          edge(slot.piece, length, slot.bend);
           pen.globalAlpha = slot.glow;
           pen.strokeStyle = "#fbe60a";
-          pen.lineWidth = 2.5;
+          pen.lineWidth = 2;
           pen.stroke();
           pen.globalAlpha = 1;
         }
@@ -383,7 +444,7 @@
 
     // The bud is shut and points up at first. While the first layer fills in it
     // opens and shrinks away, which leaves the dark middle of the flower.
-    function drawBud(wind) {
+    function drawBud(sway) {
       if (open > 0.99) return;
       pen.save();
       pen.globalAlpha = Math.min(1, (1 - open) * 4);
@@ -399,7 +460,7 @@
           var apartBy = (r[3] + j * 360 / r[0] - shut + 540) % 360 - 180;
           var angle = shut + apartBy * open;
           pen.save();
-          pen.rotate((90 - angle + wind * 1.6 * Math.cos(angle * RAD)) * RAD);
+          pen.rotate((90 - angle + sway * 0.15 * Math.sin(angle * RAD)) * RAD);
           petal(INNER[(j * 4 + layer * 3) % INNER.length], r[1] + (r[2] - r[1]) * open, 0.8, 0);
           pen.restore();
         }
@@ -407,7 +468,7 @@
       pen.restore();
     }
 
-    function drawStem(x, y, sway, wind) {
+    function drawStem(x, y, sway) {
       var bottom = view.h + 10;
       var top = view.cy;
       pen.lineCap = "round";
@@ -427,26 +488,39 @@
         var length = 150 - i * 9;
         pen.save();
         pen.translate(view.cx + sway * up * up, bottom - 8 - up * 330);
-        pen.rotate((side * (58 - i * 3) + wind * 2.4 * (1 + i * 0.1)) * RAD);
+        pen.rotate((side * (58 - i * 3) + (stem.at + stem.speed * 0.3) * 5 * (1 + i * 0.1)) * RAD);
         pen.drawImage(pictures.image, LEAF[0], LEAF[1], LEAF[2], LEAF[3], -length * 0.21, -length, length * 0.42, length);
         pen.restore();
       }
     }
 
-    function drawFalling(x, y, t) {
+    // A loose petal rocks from side to side: it slides one way, stalls, tips over
+    // and slides back, and drops fastest in the middle of each slide.
+    function moveFalling(step) {
       falling = falling.filter(function (f) {
-        f.down = (f.down + 0.10) * 0.985;
-        f.x += f.side + Math.sin(t * 2.6 + f.phase) * 1.5;
-        f.y += f.down;
-        f.turn += f.side * 0.9;
-        f.left -= 0.0085;
+        f.age += step;
+        if (f.age <= 0) return true;
+        var speed = Math.min(1, f.age * 1.6);
+        f.swing += f.rate * step;
+        f.x += (Math.cos(f.swing) * 90 + Math.cos(f.slot.angle * RAD) * 55 + windAt(0, clock) * 60) * speed * step;
+        f.y += (80 + 130 * Math.pow(Math.cos(f.swing), 2)) * f.heavy * speed * step;
+        return f.y < view.h;
+      });
+    }
+
+    function drawFalling(x, y) {
+      falling.forEach(function (f) {
+        var loose = ease(f.age / 1.1);
+        var a = f.slot.angle * RAD;
+        // Turns about its own middle, from where it was to nearly flat.
+        var flat = Math.cos(a) < 0 ? -90 : 90;
+        var was = (90 - f.slot.angle + 540) % 360 - 180;
         pen.save();
-        pen.globalAlpha = Math.max(0, Math.min(1, f.left * 2.2));
-        pen.translate(x + f.x, y + f.y);
-        pen.rotate((90 - f.slot.angle + f.turn) * RAD);
-        petal(f.slot.piece, f.length, 0.75 + 0.25 * Math.sin(t * 2.6 + f.phase), 0);
+        pen.translate(x + f.x + Math.cos(a) * f.length / 2, y + f.y - Math.sin(a) * f.length / 2);
+        pen.rotate((was + (flat + f.lie - was) * loose + Math.sin(f.swing) * 34 * loose) * RAD);
+        pen.translate(0, f.length / 2);
+        petal(f.slot.piece, f.length, 1 - loose * (0.15 + 0.45 * Math.abs(Math.sin(f.swing))), Math.cos(f.swing) * 10 * loose);
         pen.restore();
-        return f.left > 0;
       });
     }
 
@@ -465,20 +539,36 @@
       });
     }
 
-    function draw(t) {
+    // Always moves in steps of the same size, so fast and slow screens match.
+    function advance(seconds) {
+      var hotSlot = seats.get(hot);
+      for (var left = seconds; left > 0.001; left -= 1 / 60) {
+        var step = 1 / 60;
+        clock += step;
+        moveStem(step);
+        slots.forEach(function (s) { move(s, step, s === hotSlot); });
+        moveFalling(step);
+        zoom += (goal().zoom - zoom) * step * 2.6;
+        open += (goal().open - open) * step * 2.2;
+        pointer.dx *= 0.72;
+        pointer.dy *= 0.72;
+      }
+    }
+
+    function goal() {
+      var widest = slots.reduce(function (most, s) { return s.state && !s.over ? Math.max(most, s.ring) : most; }, 0);
+      return { zoom: ZOOM[widest], open: Math.min(1, petals / INNER.length) };
+    }
+
+    function draw() {
       if (!pictures || !view.w) return;
       var calm = App.calm();
-      var wind = calm ? 0 : Math.sin(t * 0.7) + 0.5 * Math.sin(t * 1.7 + 1);
-      var sway = wind * 8;
-      var turn = wind * 1.6;
+      if (calm || !zoom) { zoom = goal().zoom; open = goal().open; }
+      if (calm) stem.at = stem.speed = 0;
+      var sway = stem.at * 17;
+      var turn = stem.at * 2.4 + stem.speed * 0.5;
       var x = view.cx + sway;
-      var y = view.cy + Math.abs(wind) * 1.5;
-
-      var widest = slots.reduce(function (most, s) { return s.state && !s.over ? Math.max(most, s.ring) : most; }, 0);
-      var opened = Math.min(1, petals / INNER.length);
-      if (calm || !zoom) { zoom = ZOOM[widest]; open = opened; }
-      zoom += (ZOOM[widest] - zoom) * 0.06;
-      open += (opened - open) * 0.06;
+      var y = view.cy + Math.abs(sway) * 0.08;
 
       var under = findHot(sway);
       hot = under || pointer.row;
@@ -492,35 +582,39 @@
 
       pen.setTransform(view.dense * view.k, 0, 0, view.dense * view.k, 0, 0);
       pen.clearRect(0, 0, view.w, view.h);
-      drawStem(x, y, sway, wind);
+      drawStem(x, y, sway);
       pen.save();
       pen.translate(x, y);
       pen.rotate(turn * RAD);
-      var hotSlot = seats.get(hot);
-      slots.forEach(function (s) { if (calm) rest(s, s === hotSlot); else move(s, wind, t, s === hotSlot); });
+      if (calm) slots.forEach(function (s) { rest(s, s === seats.get(hot)); });
       for (var ring = ZOOM.length - 1; ring >= 0; ring--) {
         [false, true].forEach(function (outline) {
           slots.forEach(function (s) { if (s.ring === ring && !s.over && (s.state === "outline") === outline) drawSlot(s); });
         });
       }
       slots.forEach(function (s) { if (s.over) drawSlot(s); });
-      drawBud(wind);
+      drawBud(sway);
       pen.restore();
-      drawFalling(x, y, t);
+      drawFalling(x, y);
       drawLinks(x, y, turn);
-      pointer.dx *= 0.6;
-      pointer.dy *= 0.6;
     }
 
     function tick(now) {
       if (!running) return;
-      // About 30 frames a second is plenty for a slow sway. Off screen, none.
-      if (now - last > 30 && canvas.getBoundingClientRect().bottom > 0) { last = now; draw(now / 1000); }
-      if (!App.calm()) requestAnimationFrame(tick);
+      if (App.calm()) { draw(); return; }
+      // Nothing is drawn while the flower is scrolled out of view.
+      if (canvas.getBoundingClientRect().bottom > 0) {
+        spare = Math.min(0.1, spare + (now - last) / 1000);
+        var steps = Math.floor(spare * 60);
+        spare -= steps / 60;
+        if (steps) { advance(steps / 60); draw(); }
+      }
+      last = now;
+      requestAnimationFrame(tick);
     }
 
     function redraw() {
-      if (running && App.calm()) draw(0);
+      if (running && App.calm()) draw();
     }
 
     /* ---------- Pointer ---------- */
@@ -562,6 +656,7 @@
       measure();
       // On a reload the petals are simply there. After a page turn they grow in.
       slots.forEach(function (s) { rest(s, false); });
+      last = performance.now();
       requestAnimationFrame(tick);
     }).catch(function () { /* no picture, but the list still works */ });
 
