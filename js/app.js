@@ -231,7 +231,7 @@
     doc.dataset.mode = mode;
     $("corner").firstChild.textContent = mode === "focus" ? "Score" : "Notebook";
     $("corner").setAttribute("aria-label", mode === "focus" ? "Score, switch to Arcade mode" : "Notebook, switch to Focus mode");
-    document.querySelector('meta[name="theme-color"]').content = mode === "focus" ? "#fbfcf9" : "#14160f";
+    document.querySelector('meta[name="theme-color"]').content = mode === "focus" ? "#fbfcf9" : "#0e0b16";
   }
 
   function loadFile(tag, attrs) {
