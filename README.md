@@ -57,7 +57,7 @@ Then go to http://localhost:8000.
 | `js/petals.js` | Position and shape of each of the 50 petals |
 | `art/flower.webp` | The petals and the leaf |
 | `tests/rules.test.js` | Tests for the rules and the storage checks |
-| `docs/` | Description document, wireframes, screenshots and a video of the designs we tried |
+| `docs/` | Wireframes, screenshots and a video of the designs we tried |
 
 ## Tests
 
