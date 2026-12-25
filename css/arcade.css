@@ -12,6 +12,7 @@
   --chalk: #f3f1fa;
   --dim: #aea6c4;
   --yellow: #fcee0a;          /* the board, and anything selected or won */
+  --yellow-deep: #efdb00;     /* stripes printed on the board */
   --cyan: #00e0f0;            /* points and finished tasks */
   --pink: #ff2e74;            /* priority, the picked task, a new level */
   --gutter: 3.25rem;
@@ -41,7 +42,28 @@
 
 /* ---------- The board ---------- */
 
-[data-mode="arcade"] .board { position: relative; padding: 1rem; background: var(--yellow); color: var(--night); perspective: 900px; }
+[data-mode="arcade"] .board {
+  --pad: 1rem;
+  --cut: 1.25rem;
+  position: relative;
+  padding: var(--pad);
+  background: var(--yellow);
+  color: var(--night);
+  perspective: 900px;
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+}
+/* Slanted stripes behind the numbers, like the paint on a race car. They stop
+   at the progress bar so the message below stays on plain yellow. */
+[data-mode="arcade"] .stats { position: relative; }
+[data-mode="arcade"] .stats > * { position: relative; }
+[data-mode="arcade"] .stats::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--pad) * -1) calc(var(--pad) * -1) -1rem;
+  background: linear-gradient(115deg,
+    transparent 58%, var(--yellow-deep) 58.2% 62%, transparent 62.2% 64%, var(--yellow-deep) 64.2% 76%,
+    transparent 76.2% 78%, var(--yellow-deep) 78.2%);
+}
 [data-mode="arcade"] .stats { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 0.75rem; }
 [data-mode="arcade"] .stat-xp { grid-column: 1 / -1; }
 [data-mode="arcade"] .label { display: block; margin-bottom: 0.25rem; line-height: 1.1; }
@@ -60,8 +82,13 @@
 [data-mode="arcade"] .moving .leaf.top { visibility: visible; }
 [data-mode="arcade"] .stat-today.met .half { color: var(--cyan); }
 
-[data-mode="arcade"] .climb { display: flex; align-items: center; gap: 0.75rem; margin-top: 1rem; }
-[data-mode="arcade"] .bar { flex: 1; height: 0.75rem; background: rgb(14 11 22 / 0.25); }
+[data-mode="arcade"] .climb { position: relative; display: flex; align-items: center; gap: 0.75rem; margin-top: 1rem; }
+[data-mode="arcade"] .bar {
+  flex: 1;
+  height: 1rem;
+  box-shadow: inset 0 0 0 2px var(--night);
+  background: repeating-linear-gradient(115deg, transparent 0 6px, var(--night) 6px 8px);
+}
 [data-mode="arcade"] .bar span { display: block; height: 100%; background: var(--night); transition: width 0.6s ease-out; }
 [data-mode="arcade"] .message { min-height: 2.6em; margin: 0.75rem 0 0; overflow-wrap: anywhere; }
 
@@ -172,7 +199,15 @@
 @media (min-width: 60rem) {
   [data-mode="arcade"] .sheet { grid-template-columns: minmax(0, 1fr) 19rem; grid-template-rows: repeat(4, auto) 1fr; column-gap: 1.25rem; padding: 1.25rem 1.25rem 6rem; }
   [data-mode="arcade"] .sheet > * { grid-column: 1; }
-  [data-mode="arcade"] .board { grid-column: 1 / -1; padding: 1.5rem; }
+  [data-mode="arcade"] .board { --pad: 1.5rem; --cut: 2rem; grid-column: 1 / -1; }
+  /* There is an empty stretch between XP and Level here, so it gets dark stripes. */
+  [data-mode="arcade"] .stats::before {
+    background: linear-gradient(115deg,
+      transparent 47%, var(--night) 47.1% 52%, transparent 52.1% 53.2%, var(--night) 53.3% 55.3%,
+      transparent 55.4% 56.5%, var(--night) 56.6% 57.3%, transparent 57.4% 59%,
+      var(--yellow-deep) 59.1% 71%, transparent 71.1% 72.5%, var(--yellow-deep) 72.6% 84%,
+      transparent 84.1% 85.5%, var(--yellow-deep) 85.6%);
+  }
   [data-mode="arcade"] .flaps { font-size: 4.5rem; }
   [data-mode="arcade"] .side { grid-column: 2; grid-row: 2 / span 4; }
   [data-mode="arcade"] .side h2:first-child { margin-top: 0; }
