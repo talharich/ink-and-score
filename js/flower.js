@@ -14,34 +14,22 @@
   var Game = root.InkGame;
   var RAD = Math.PI / 180;
 
-  // Layers from the middle outwards. `zoom` keeps a small flower from looking lost.
-  var RINGS = [
-    { count: 9, length: 105, width: 0.60, zoom: 1.75, sheet: 300 },
-    { count: 12, length: 170, width: 0.53, zoom: 1.38, sheet: 400 },
-    { count: 14, length: 235, width: 0.45, zoom: 1.14, sheet: 500 },
-    { count: 15, length: 296, width: 0.39, zoom: 1, sheet: 600 }
-  ];
+  // `zoom` keeps a flower with only its inner layers from looking lost.
+  var ZOOM = [1.75, 1.38, 1.14, 1];
+  var SIZE = 0.445;          // page size of one unit in petals.js
   var FULL = 50;
   var MOST_OUTLINES = 24;
-  var CELL = 220;            // width of one petal in art/flower.webp, three per layer
-  var SHEET_HEIGHT = 620;
-  var PAD = 10;
 
-  // Edge of each drawn petal: x in thousandths of the cell, y in thousandths of the length.
-  var EDGES = [
-    [-18,6,-30,64,-56,128,-92,190,-139,261,-184,326,-220,387,-256,448,-276,510,-278,573,-284,641,-271,705,-245,764,-200,827,-144,888,-75,961,-12,1005,57,970,144,903,198,831,248,769,282,709,295,641,291,569,277,516,260,458,221,391,184,326,144,263,107,194,75,128,27,60,-7,-4],
-    [4,-5,-38,70,-79,140,-113,197,-147,253,-187,321,-225,386,-257,456,-275,516,-280,575,-289,644,-286,711,-268,770,-224,833,-154,898,-74,965,-12,1004,56,965,144,895,208,831,250,766,278,703,300,642,312,582,286,510,262,452,233,385,203,316,151,247,101,184,55,122,23,61,-3,-8],
-    [-11,6,-52,70,-84,134,-114,196,-139,255,-177,316,-222,385,-251,451,-271,516,-290,582,-296,645,-294,704,-266,771,-221,840,-155,910,-74,970,-9,1009,59,965,144,892,211,827,251,768,278,701,290,639,284,570,282,506,265,440,236,375,203,311,161,247,121,188,77,124,37,63,-13,5],
-    [8,5,-35,65,-84,126,-124,191,-166,261,-209,325,-255,388,-290,450,-320,508,-325,574,-334,646,-328,712,-293,779,-239,843,-162,903,-68,967,16,1003,85,968,162,903,245,839,296,774,332,708,349,645,338,582,318,516,290,455,259,388,220,322,178,255,136,186,84,121,36,61,-14,4],
-    [-11,5,-33,69,-63,134,-119,198,-165,256,-210,318,-257,387,-295,450,-322,516,-342,579,-345,639,-333,699,-300,769,-248,842,-169,902,-83,964,-7,1001,70,965,169,897,249,838,296,768,321,703,339,642,343,578,315,519,287,452,246,387,203,316,171,249,131,190,87,124,46,58,8,-3],
-    [0,4,-35,71,-86,133,-128,198,-166,260,-211,326,-263,384,-299,444,-323,515,-328,583,-338,642,-330,704,-299,760,-240,829,-167,899,-68,964,1,1001,65,966,163,898,238,835,304,776,339,713,345,648,345,582,319,518,293,447,256,389,212,324,166,255,110,190,63,126,36,63,19,3],
-    [17,10,-36,66,-91,126,-139,189,-183,254,-233,316,-293,384,-340,446,-355,513,-355,579,-370,641,-351,700,-315,768,-263,834,-188,901,-84,969,4,1004,86,965,191,900,258,835,316,769,355,708,373,647,370,585,343,515,310,456,279,385,233,317,184,251,128,190,79,131,29,69,-9,1],
-    [-4,7,-43,72,-94,136,-151,194,-208,256,-246,315,-279,382,-327,445,-370,509,-381,575,-376,642,-345,709,-315,775,-264,838,-182,900,-82,967,6,1007,91,967,198,896,286,828,333,769,358,706,367,641,351,576,342,514,319,449,277,384,219,318,180,250,128,188,94,127,40,63,-10,-4],
-    [1,-5,-29,65,-80,132,-128,192,-177,252,-218,314,-270,379,-319,444,-343,513,-350,575,-357,641,-347,700,-306,762,-257,823,-182,898,-81,969,-1,1009,75,970,176,898,254,833,311,771,349,708,374,645,376,581,362,511,329,451,288,386,237,319,187,255,139,191,94,126,46,66,16,1],
-    [25,-1,-22,65,-71,134,-126,192,-197,253,-250,319,-296,390,-335,452,-353,516,-361,579,-364,643,-347,708,-330,775,-285,837,-208,900,-78,963,15,999,95,965,186,901,267,832,325,767,368,704,388,644,377,582,380,518,337,448,305,385,249,318,190,254,140,192,73,132,28,65,-24,-3],
-    [23,5,-25,69,-79,132,-136,194,-205,256,-247,319,-288,385,-321,446,-346,511,-378,572,-379,638,-364,705,-333,771,-285,834,-197,899,-83,962,0,994,82,955,204,893,291,829,345,773,381,714,395,644,402,579,389,513,346,448,302,382,256,316,193,257,126,198,65,135,26,72,-3,4],
-    [-2,6,-42,66,-68,126,-114,191,-183,257,-246,324,-283,389,-329,454,-363,521,-378,583,-388,650,-377,715,-342,779,-284,840,-192,903,-87,970,-2,1004,75,963,174,896,263,830,339,770,376,707,377,642,374,574,355,508,328,442,289,383,248,313,195,252,140,192,92,134,50,70,17,10]
-  ];
+  // The petals and where they sit. Together they carry one picture of a
+  // chimney plant, so every petal has its own place in the flower.
+  var PIECES = root.InkPetals.list.map(function (p) {
+    var wide = 0;
+    for (var i = 0; i < p[9].length; i += 2) wide = Math.max(wide, Math.abs(p[9][i]) / 1000);
+    return { layer: p[0], angle: p[1], length: p[2], scale: p[3], x: p[4], y: p[5], w: p[6], h: p[7], base: p[8], edge: p[9], wide: wide };
+  });
+  var LEAF = root.InkPetals.leaf;
+  var INNER = PIECES.filter(function (p) { return p.layer === 0; });
+  var OUTER = PIECES.filter(function (p) { return p.layer === ZOOM.length - 1; });
 
   var art = null;            // promise for the picture and its shadows
 
@@ -50,15 +38,15 @@
     var image = new Image();
     image.src = "art/flower.webp";
     art = image.decode().then(function () {
-      // One soft shadow per petal, made once at half size.
+      // A soft shadow for every petal, made once at half size.
       var shadows = document.createElement("canvas");
-      shadows.width = CELL * 6;
-      shadows.height = SHEET_HEIGHT / 2;
+      shadows.width = image.width / 2;
+      shadows.height = image.height / 2;
       var c = shadows.getContext("2d");
-      c.shadowColor = "#12030f";
+      c.shadowColor = "#0d020f";
       c.shadowBlur = 9;
       c.shadowOffsetX = 5000;
-      c.drawImage(image, 0, 0, CELL * 12, SHEET_HEIGHT, -5000, 0, CELL * 6, SHEET_HEIGHT / 2);
+      c.drawImage(image, -5000, 0, shadows.width, shadows.height);
       return { image: image, shadows: shadows };
     });
     art.catch(function () { art = null; });
@@ -76,21 +64,17 @@
   }
 
   function makeSlots() {
-    var slots = [];
-    function add(ring, angle, over) {
-      var n = slots.length;
-      var r = RINGS[ring];
-      slots.push({
-        n: n, ring: ring, over: over, angle: angle + (chance(n) - 0.5) * 11,
-        length: r.length * (0.91 + 0.15 * chance(n + 90)), sprite: ring * 3 + n % 3,
+    function slot(piece, angle, over, n) {
+      return {
+        n: n, ring: piece.layer, over: over, angle: angle, length: piece.length * SIZE, piece: piece,
         state: "", grow: 0, speed: 0, ink: 0, fade: 0, bend: 0, bendSpeed: 0, glow: 0
-      });
+      };
     }
-    RINGS.forEach(function (r, ring) {
-      for (var i = 0; i < r.count; i++) add(ring, 90 + (i + 0.5 * (ring % 2)) * 360 / r.count, false);
-    });
+    var slots = PIECES.map(function (p, n) { return slot(p, p.angle, false, n); });
     // Outlines for the next flower while this one is still in full bloom.
-    for (var i = 0; i < MOST_OUTLINES; i++) add(3, 90 + (i * 11 % MOST_OUTLINES + 0.25) * 360 / MOST_OUTLINES, true);
+    for (var i = 0; i < MOST_OUTLINES; i++) {
+      slots.push(slot(OUTER[i % OUTER.length], 90 + (i * 11 % MOST_OUTLINES + 0.25) * 360 / MOST_OUTLINES, true, FULL + i));
+    }
     return slots;
   }
 
@@ -268,51 +252,49 @@
 
     /* ---------- Drawing ---------- */
 
-    function sprite(source, scale, n, length, width) {
-      var tall = RINGS[Math.floor(n / 3)].sheet;
-      var s = length / tall;
-      pen.drawImage(source, n * CELL * scale, (SHEET_HEIGHT - tall - 2 * PAD) * scale, CELL * scale, (tall + 2 * PAD) * scale,
-        -CELL * s * width / 2, -(tall + PAD) * s, CELL * s * width, (tall + 2 * PAD) * s);
+    function sprite(source, scale, p, length, width) {
+      var s = length / (p.length * p.scale);
+      pen.drawImage(source, p.x * scale, p.y * scale, p.w * scale, p.h * scale, -p.w * s * width / 2, -p.base * s, p.w * s * width, p.h * s);
     }
 
     // A strongly bent petal is drawn in thin strips, each turned a little more.
-    function petal(n, length, width, bend) {
+    function petal(p, length, width, bend) {
       pen.save();
       pen.rotate(bend / 3 * RAD);
-      pen.globalAlpha *= 0.75;
-      sprite(pictures.shadows, 0.5, n, length, width);
+      pen.globalAlpha *= 0.6;
+      sprite(pictures.shadows, 0.5, p, length, width);
       pen.restore();
       if (Math.abs(bend) < 3) {
         pen.save();
         pen.rotate(bend / 3 * RAD);
-        sprite(pictures.image, 1, n, length, width);
+        sprite(pictures.image, 1, p, length, width);
         pen.restore();
         return;
       }
       var STRIPS = 16;
-      var tall = RINGS[Math.floor(n / 3)].sheet;
+      var tall = p.length * p.scale;
       var s = length / tall;
-      var w = CELL * s * width;
+      var w = p.w * s * width;
       var step = tall / STRIPS;
       var lap = (Math.abs(bend) * w * 0.0014 + 1.5) / s;
       pen.save();
       for (var i = 0; i < STRIPS; i++) {
-        var bottom = SHEET_HEIGHT - PAD - i * step + (i ? 0 : PAD);
-        var top = Math.max(0, SHEET_HEIGHT - PAD - (i + 1) * step - (i === STRIPS - 1 ? PAD : lap));
-        pen.drawImage(pictures.image, n * CELL, top, CELL, bottom - top, -w / 2, (top - (SHEET_HEIGHT - PAD - i * step)) * s, w, (bottom - top) * s + 0.5);
+        var from = p.base - i * step;
+        var bottom = i ? from : p.h;
+        var top = i === STRIPS - 1 ? 0 : Math.max(0, from - step - lap);
+        pen.drawImage(pictures.image, p.x, p.y + top, p.w, bottom - top, -w / 2, (top - from) * s, w, (bottom - top) * s + 0.5);
         pen.translate(0, -step * s);
         pen.rotate(bend * RAD * 2 * (i + 1) / (STRIPS * (STRIPS + 1)));
       }
       pen.restore();
     }
 
-    function edge(n, length, width, bend) {
-      var w = CELL * length / RINGS[Math.floor(n / 3)].sheet * width;
+    function edge(p, length, bend) {
       var B = bend * RAD;
       pen.beginPath();
-      for (var i = 0; i < EDGES[n].length; i += 2) {
-        var x = EDGES[n][i] / 1000 * w;
-        var u = EDGES[n][i + 1] / 1000;
+      for (var i = 0; i < p.edge.length; i += 2) {
+        var x = p.edge[i] / 1000 * length;
+        var u = p.edge[i + 1] / 1000;
         var a = B * u * u;
         pen.lineTo(length * B * u * u * u / 3 + x * Math.cos(a), -length * (u - B * B * Math.pow(u, 5) / 10) + x * Math.sin(a));
       }
@@ -334,7 +316,7 @@
         var along = Math.cos(d) * far;
         var u = along / lengthOf(s);
         if (u < 0.12 || u > 1) return;
-        var half = lengthOf(s) * RINGS[s.ring].width * 0.36 * Math.sin(Math.PI * Math.pow(u, 1.3));
+        var half = lengthOf(s) * s.piece.wide * Math.sin(Math.PI * Math.pow(u, 1.3));
         if (Math.abs(Math.sin(d) * far) > half + 3) return;
         s.near = true;
         // The one drawn last is the one under the pointer.
@@ -373,9 +355,8 @@
       var length = lengthOf(slot) * (1 + 0.05 * slot.glow);
       pen.save();
       pen.rotate((90 - slot.angle) * RAD);
-      pen.translate(0, -8);
       if (slot.fade > 0.02) {
-        edge(slot.sprite, length, 1, slot.bend);
+        edge(slot.piece, length, slot.bend);
         pen.globalAlpha = slot.fade;
         pen.fillStyle = "rgba(251,230,10," + (0.05 + 0.18 * slot.glow) + ")";
         pen.fill();
@@ -388,9 +369,9 @@
         pen.globalAlpha = 1;
       }
       if (grow > 0.02) {
-        petal(slot.sprite, length * grow, 0.35 + 0.65 * grow, slot.bend);
+        petal(slot.piece, length * grow, 0.35 + 0.65 * grow, slot.bend);
         if (slot.glow > 0.03 && grow > 0.9) {
-          edge(slot.sprite, length * grow, 1, slot.bend);
+          edge(slot.piece, length * grow, slot.bend);
           pen.globalAlpha = slot.glow;
           pen.strokeStyle = "#fbe60a";
           pen.lineWidth = 2.5;
@@ -401,33 +382,30 @@
       pen.restore();
     }
 
-    // The bud is shut and points up at first. It opens with the first layer.
+    // The bud is shut and points up at first. While the first layer fills in it
+    // opens and shrinks away, which leaves the dark middle of the flower.
     function drawBud(wind) {
-      [[9, 104, 60, 10], [7, 86, 42, 36]].forEach(function (r) {
+      if (open > 0.99) return;
+      pen.save();
+      pen.globalAlpha = Math.min(1, (1 - open) * 4);
+      if (open < 0.3) {
+        pen.fillStyle = "#3a1a52";
+        pen.beginPath();
+        pen.ellipse(0, 2, 18 * (1 - open), 13 * (1 - open), 0, 0, 7);
+        pen.fill();
+      }
+      [[9, 112, 58, 10], [7, 92, 40, 36]].forEach(function (r, layer) {
         for (var j = 0; j < r[0]; j++) {
           var shut = 90 + (j - (r[0] - 1) / 2) * 52 / r[0];
           var apartBy = (r[3] + j * 360 / r[0] - shut + 540) % 360 - 180;
           var angle = shut + apartBy * open;
           pen.save();
           pen.rotate((90 - angle + wind * 1.6 * Math.cos(angle * RAD)) * RAD);
-          petal(j % 3, r[1] + (r[2] * Math.min(zoom, 1.35) - r[1]) * open, 1, 0);
+          petal(INNER[(j * 4 + layer * 3) % INNER.length], r[1] + (r[2] - r[1]) * open, 0.8, 0);
           pen.restore();
         }
       });
-      if (open < 0.05) {
-        pen.fillStyle = "#4d2465";
-        pen.beginPath();
-        pen.ellipse(0, 2, 19, 13, 0, 0, 7);
-        pen.fill();
-        return;
-      }
-      for (var k = 0; k < 40; k++) {
-        var out = Math.sqrt(k) * 3.4 * open;
-        pen.fillStyle = k % 3 ? "#fbe60a" : "#ffb52e";
-        pen.beginPath();
-        pen.arc(Math.cos(k * 2.39996) * out, Math.sin(k * 2.39996) * out, (2.4 - k * 0.02) * Math.min(1, open * 1.6), 0, 7);
-        pen.fill();
-      }
+      pen.restore();
     }
 
     function drawStem(x, y, sway, wind) {
@@ -451,7 +429,7 @@
         pen.save();
         pen.translate(view.cx + sway * up * up, bottom - 8 - up * 330);
         pen.rotate((side * (58 - i * 3) + wind * 2.4 * (1 + i * 0.1)) * RAD);
-        pen.drawImage(pictures.image, CELL * 12, 0, 260, SHEET_HEIGHT, -length * 0.21, -length, length * 0.42, length);
+        pen.drawImage(pictures.image, LEAF[0], LEAF[1], LEAF[2], LEAF[3], -length * 0.21, -length, length * 0.42, length);
         pen.restore();
       }
     }
@@ -467,7 +445,7 @@
         pen.globalAlpha = Math.max(0, Math.min(1, f.left * 2.2));
         pen.translate(x + f.x, y + f.y);
         pen.rotate((90 - f.slot.angle + f.turn) * RAD);
-        petal(f.slot.sprite, f.length, 0.75 + 0.25 * Math.sin(t * 2.6 + f.phase), 0);
+        petal(f.slot.piece, f.length, 0.75 + 0.25 * Math.sin(t * 2.6 + f.phase), 0);
         pen.restore();
         return f.left > 0;
       });
@@ -498,9 +476,9 @@
       var y = view.cy + Math.abs(wind) * 1.5;
 
       var widest = slots.reduce(function (most, s) { return s.state && !s.over ? Math.max(most, s.ring) : most; }, 0);
-      var opened = Math.min(1, petals / RINGS[0].count);
-      if (calm || !zoom) { zoom = RINGS[widest].zoom; open = opened; }
-      zoom += (RINGS[widest].zoom - zoom) * 0.06;
+      var opened = Math.min(1, petals / INNER.length);
+      if (calm || !zoom) { zoom = ZOOM[widest]; open = opened; }
+      zoom += (ZOOM[widest] - zoom) * 0.06;
       open += (opened - open) * 0.06;
 
       var under = findHot(sway);
@@ -521,7 +499,7 @@
       pen.rotate(turn * RAD);
       var hotSlot = seats.get(hot);
       slots.forEach(function (s) { if (calm) rest(s, s === hotSlot); else move(s, wind, t, s === hotSlot); });
-      for (var ring = RINGS.length - 1; ring >= 0; ring--) {
+      for (var ring = ZOOM.length - 1; ring >= 0; ring--) {
         [false, true].forEach(function (outline) {
           slots.forEach(function (s) { if (s.ring === ring && !s.over && (s.state === "outline") === outline) drawSlot(s); });
         });

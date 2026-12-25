@@ -54,7 +54,8 @@ Then go to http://localhost:8000.
 | `js/app.js` | The task list and the page turn |
 | `js/arcade.js` | Counters, controls and badges, loaded on demand |
 | `js/flower.js` | Draws the flower and decides which task has which petal |
-| `art/flower.webp` | The petals and the leaf |
+| `js/petals.js` | Position and shape of each of the 50 petals |
+| `art/flower.webp` | The petals and the leaf. Together the petals carry one picture of a factory |
 | `tests/rules.test.js` | Tests for the rules and the storage checks |
 | `docs/` | Description document, wireframes and screenshots |
 

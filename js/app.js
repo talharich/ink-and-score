@@ -248,7 +248,11 @@
   function loadArcade() {
     if (arcade) return Promise.resolve();
     var css = $("arcade-css") ? null : loadFile("link", { rel: "stylesheet", href: "css/arcade.css", id: "arcade-css" });
-    return Promise.all([css, loadFile("script", { src: "js/flower.js" }), loadFile("script", { src: "js/arcade.js" })]).then(function () {
+    // petals.js has to run before flower.js, so the scripts load in turn.
+    var scripts = ["petals", "flower", "arcade"].reduce(function (before, name) {
+      return before.then(function () { return loadFile("script", { src: "js/" + name + ".js" }); });
+    }, Promise.resolve());
+    return Promise.all([css, scripts]).then(function () {
       arcade = root.InkArcade;
     });
   }
