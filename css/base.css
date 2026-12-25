@@ -180,7 +180,7 @@ button {
 
 /* Upper half: the underside of the turned corner. Lower half: what is behind. */
 [data-mode="focus"] .corner { color: var(--faded); }
-[data-mode="focus"] .fold { background: linear-gradient(135deg, #dfe5ea 0 calc(50% - 1px), #aeb9c4 calc(50% - 1px) 50%, #0e0b16 50% 72%, #fcee0a 72%); }
+[data-mode="focus"] .fold { background: linear-gradient(135deg, #dfe5ea 0 calc(50% - 1px), #aeb9c4 calc(50% - 1px) 50%, #0d050b 50% 72%, #d61f6e 72%); }
 
 /* ---------- Undo message ---------- */
 

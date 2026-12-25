@@ -2,210 +2,204 @@
 <text x="20" y="24" font-size="15" text-anchor="start" fill="#222" font-family="Arial, sans-serif" font-weight="bold">Arcade, phone</text>
 <text x="300" y="24" font-size="15" text-anchor="start" fill="#222" font-family="Arial, sans-serif" font-weight="bold">Arcade, desktop</text>
 <rect x="20" y="40" width="220" height="590" fill="none" stroke="#444" stroke-width="1.5"/>
-<rect x="28" y="48" width="204" height="160" fill="#f1f1f1" stroke="#444" stroke-width="1.5"/>
-<text x="38" y="66" font-size="12" text-anchor="start" fill="#222" font-family="Arial, sans-serif">XP</text>
-<rect x="38" y="72" width="40" height="50" fill="#ddd" stroke="#444" stroke-width="1.5"/>
-<path d="M38 97.0L78 97.0" stroke="#444" stroke-width="1.5"/>
-<text x="58.0" y="106.0" font-size="27.500000000000004" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">0</text>
-<rect x="81" y="72" width="40" height="50" fill="#ddd" stroke="#444" stroke-width="1.5"/>
-<path d="M81 97.0L121 97.0" stroke="#444" stroke-width="1.5"/>
-<text x="101.0" y="106.0" font-size="27.500000000000004" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">0</text>
-<rect x="124" y="72" width="40" height="50" fill="#ddd" stroke="#444" stroke-width="1.5"/>
-<path d="M124 97.0L164 97.0" stroke="#444" stroke-width="1.5"/>
-<text x="144.0" y="106.0" font-size="27.500000000000004" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">0</text>
-<rect x="167" y="72" width="40" height="50" fill="#ddd" stroke="#444" stroke-width="1.5"/>
-<path d="M167 97.0L207 97.0" stroke="#444" stroke-width="1.5"/>
-<text x="187.0" y="106.0" font-size="27.500000000000004" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">0</text>
-<text x="38" y="140" font-size="12" text-anchor="start" fill="#222" font-family="Arial, sans-serif">Level</text>
-<rect x="38" y="146" width="20" height="26" fill="#ddd" stroke="#444" stroke-width="1.5"/>
-<path d="M38 159.0L58 159.0" stroke="#444" stroke-width="1.5"/>
-<text x="48.0" y="163.68" font-size="14.3" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">0</text>
-<rect x="61" y="146" width="20" height="26" fill="#ddd" stroke="#444" stroke-width="1.5"/>
-<path d="M61 159.0L81 159.0" stroke="#444" stroke-width="1.5"/>
-<text x="71.0" y="163.68" font-size="14.3" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">0</text>
-<text x="102" y="140" font-size="12" text-anchor="start" fill="#222" font-family="Arial, sans-serif">Streak</text>
-<rect x="102" y="146" width="20" height="26" fill="#ddd" stroke="#444" stroke-width="1.5"/>
-<path d="M102 159.0L122 159.0" stroke="#444" stroke-width="1.5"/>
-<text x="112.0" y="163.68" font-size="14.3" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">0</text>
-<rect x="125" y="146" width="20" height="26" fill="#ddd" stroke="#444" stroke-width="1.5"/>
-<path d="M125 159.0L145 159.0" stroke="#444" stroke-width="1.5"/>
-<text x="135.0" y="163.68" font-size="14.3" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">0</text>
-<text x="166" y="140" font-size="12" text-anchor="start" fill="#222" font-family="Arial, sans-serif">Today</text>
-<rect x="166" y="146" width="20" height="26" fill="#ddd" stroke="#444" stroke-width="1.5"/>
-<path d="M166 159.0L186 159.0" stroke="#444" stroke-width="1.5"/>
-<text x="176.0" y="163.68" font-size="14.3" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">0</text>
-<rect x="189" y="146" width="20" height="26" fill="#ddd" stroke="#444" stroke-width="1.5"/>
-<path d="M189 159.0L209 159.0" stroke="#444" stroke-width="1.5"/>
-<text x="199.0" y="163.68" font-size="14.3" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">0</text>
-<text x="38" y="196" font-size="12" text-anchor="start" fill="#222" font-family="Arial, sans-serif">Message line</text>
-<rect x="28" y="216" width="204" height="30" fill="none" stroke="#444" stroke-width="1.5"/>
-<text x="38" y="236" font-size="12" text-anchor="start" fill="#222" font-family="Arial, sans-serif">+   Write a task</text>
-<rect x="28" y="252" width="64" height="28" fill="none" stroke="#444" stroke-width="1.5"/>
-<text x="60.0" y="271" font-size="12" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">All</text>
-<rect x="98" y="252" width="64" height="28" fill="none" stroke="#444" stroke-width="1.5"/>
-<text x="130.0" y="271" font-size="12" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">Open</text>
-<rect x="168" y="252" width="64" height="28" fill="none" stroke="#444" stroke-width="1.5"/>
-<text x="200.0" y="271" font-size="12" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">Done</text>
-<rect x="28" y="286" width="96" height="28" fill="none" stroke="#444" stroke-width="1.5"/>
-<text x="76.0" y="305" font-size="12" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">Pick one</text>
-<rect x="130" y="286" width="102" height="28" fill="none" stroke="#444" stroke-width="1.5"/>
-<text x="181.0" y="305" font-size="12" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">Sort</text>
-<rect x="28" y="320" width="96" height="28" fill="none" stroke="#444" stroke-width="1.5"/>
-<text x="76.0" y="339" font-size="12" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">Clear done</text>
-<rect x="130" y="320" width="102" height="28" fill="none" stroke="#444" stroke-width="1.5"/>
-<text x="181.0" y="339" font-size="12" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">Sound</text>
-<rect x="28" y="358" width="204" height="32" fill="none" stroke="#444" stroke-width="1.5"/>
-<rect x="37" y="367" width="14" height="14" fill="none" stroke="#444" stroke-width="1.5"/>
-<text x="62" y="379" font-size="13" text-anchor="start" fill="#222" font-family="Arial, sans-serif">Task text</text>
-<text x="146" y="379" font-size="13" text-anchor="start" fill="#222" font-family="Arial, sans-serif">2x</text>
-<rect x="170" y="364" width="30" height="20" fill="#ddd" stroke="#444" stroke-width="1.5"/>
-<text x="185" y="379" font-size="12" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">10</text>
-<text x="217" y="379" font-size="13" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">x</text>
-<rect x="28" y="394" width="204" height="32" fill="none" stroke="#444" stroke-width="1.5"/>
-<rect x="37" y="403" width="14" height="14" fill="#999" stroke="#444" stroke-width="1.5"/>
-<text x="62" y="415" font-size="13" text-anchor="start" fill="#222" font-family="Arial, sans-serif">Task text</text>
-<text x="146" y="415" font-size="13" text-anchor="start" fill="#222" font-family="Arial, sans-serif">2x</text>
-<rect x="170" y="400" width="30" height="20" fill="#ddd" stroke="#444" stroke-width="1.5"/>
-<text x="185" y="415" font-size="12" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">10</text>
-<text x="217" y="415" font-size="13" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">x</text>
-<rect x="28" y="430" width="204" height="32" fill="none" stroke="#444" stroke-width="1.5"/>
-<rect x="37" y="439" width="14" height="14" fill="none" stroke="#444" stroke-width="1.5"/>
-<text x="62" y="451" font-size="13" text-anchor="start" fill="#222" font-family="Arial, sans-serif">Task text</text>
-<text x="146" y="451" font-size="13" text-anchor="start" fill="#222" font-family="Arial, sans-serif">2x</text>
-<rect x="170" y="436" width="30" height="20" fill="#ddd" stroke="#444" stroke-width="1.5"/>
-<text x="185" y="451" font-size="12" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">10</text>
-<text x="217" y="451" font-size="13" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">x</text>
-<text x="28" y="486" font-size="13" text-anchor="start" fill="#222" font-family="Arial, sans-serif" font-weight="bold">Last 7 days</text>
-<rect x="28" y="494" width="204" height="62" fill="none" stroke="#444" stroke-width="1.5"/>
-<rect x="36.0" y="546" width="21.857142857142858" height="4" fill="#ddd" stroke="#444" stroke-width="1.5"/>
-<rect x="62.85714285714286" y="532" width="21.857142857142858" height="18" fill="#ddd" stroke="#444" stroke-width="1.5"/>
-<rect x="89.71428571428572" y="520" width="21.857142857142858" height="30" fill="#ddd" stroke="#444" stroke-width="1.5"/>
-<rect x="116.57142857142857" y="540" width="21.857142857142858" height="10" fill="#ddd" stroke="#444" stroke-width="1.5"/>
-<rect x="143.42857142857144" y="510" width="21.857142857142858" height="40" fill="#ddd" stroke="#444" stroke-width="1.5"/>
-<rect x="170.28571428571428" y="526" width="21.857142857142858" height="24" fill="#ddd" stroke="#444" stroke-width="1.5"/>
-<rect x="197.14285714285714" y="516" width="21.857142857142858" height="34" fill="#ddd" stroke="#444" stroke-width="1.5"/>
-<text x="28" y="578" font-size="13" text-anchor="start" fill="#222" font-family="Arial, sans-serif" font-weight="bold">Badges</text>
-<rect x="28" y="586" width="204" height="30" fill="#ddd" stroke="#444" stroke-width="1.5"/>
-<text x="36" y="606" font-size="12" text-anchor="start" fill="#222" font-family="Arial, sans-serif">Badge name</text>
-<text x="224" y="606" font-size="12" text-anchor="end" fill="#222" font-family="Arial, sans-serif">Won</text>
+<text x="30" y="58" font-size="12" text-anchor="start" fill="#222" font-family="Arial, sans-serif">XP</text>
+<rect x="30" y="64" width="20" height="30" fill="#ddd" stroke="#444" stroke-width="1.5"/>
+<path d="M30 79.0L50 79.0" stroke="#444" stroke-width="1.5"/>
+<text x="40.0" y="84.4" font-size="16.5" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">0</text>
+<rect x="53" y="64" width="20" height="30" fill="#ddd" stroke="#444" stroke-width="1.5"/>
+<path d="M53 79.0L73 79.0" stroke="#444" stroke-width="1.5"/>
+<text x="63.0" y="84.4" font-size="16.5" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">0</text>
+<rect x="76" y="64" width="20" height="30" fill="#ddd" stroke="#444" stroke-width="1.5"/>
+<path d="M76 79.0L96 79.0" stroke="#444" stroke-width="1.5"/>
+<text x="86.0" y="84.4" font-size="16.5" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">0</text>
+<rect x="99" y="64" width="20" height="30" fill="#ddd" stroke="#444" stroke-width="1.5"/>
+<path d="M99 79.0L119 79.0" stroke="#444" stroke-width="1.5"/>
+<text x="109.0" y="84.4" font-size="16.5" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">0</text>
+<text x="136" y="64" font-size="11" text-anchor="start" fill="#222" font-family="Arial, sans-serif">Streak</text>
+<rect x="136" y="70" width="16" height="22" fill="#ddd" stroke="#444" stroke-width="1.5"/>
+<path d="M136 81.0L152 81.0" stroke="#444" stroke-width="1.5"/>
+<text x="144.0" y="84.96000000000001" font-size="12.100000000000001" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">0</text>
+<rect x="155" y="70" width="16" height="22" fill="#ddd" stroke="#444" stroke-width="1.5"/>
+<path d="M155 81.0L171 81.0" stroke="#444" stroke-width="1.5"/>
+<text x="163.0" y="84.96000000000001" font-size="12.100000000000001" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">0</text>
+<text x="186" y="64" font-size="11" text-anchor="start" fill="#222" font-family="Arial, sans-serif">Today</text>
+<rect x="186" y="70" width="16" height="22" fill="#ddd" stroke="#444" stroke-width="1.5"/>
+<path d="M186 81.0L202 81.0" stroke="#444" stroke-width="1.5"/>
+<text x="194.0" y="84.96000000000001" font-size="12.100000000000001" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">0</text>
+<rect x="205" y="70" width="16" height="22" fill="#ddd" stroke="#444" stroke-width="1.5"/>
+<path d="M205 81.0L221 81.0" stroke="#444" stroke-width="1.5"/>
+<text x="213.0" y="84.96000000000001" font-size="12.100000000000001" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">0</text>
+<rect x="30" y="104" width="200" height="5" fill="#ddd" stroke="#444" stroke-width="1.5"/>
+<text x="30" y="124" font-size="11" text-anchor="start" fill="#222" font-family="Arial, sans-serif">To next level</text>
+<text x="230" y="124" font-size="11" text-anchor="end" fill="#222" font-family="Arial, sans-serif">Petals</text>
+<path d="M130 206L130 290" stroke="#444" stroke-width="3"/>
+<path d="M130 206Q172 224 200 206Q172 188 130 206Z" fill="#ddd" stroke="#444" stroke-width="1.5"/>
+<path d="M130 206Q157 243 191 241Q175 211 130 206Z" fill="#fff" stroke="#444" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M130 206Q135 251 165 267Q167 233 130 206Z" fill="#ddd" stroke="#444" stroke-width="1.5"/>
+<path d="M130 206Q112 248 130 276Q148 248 130 206Z" fill="#ddd" stroke="#444" stroke-width="1.5"/>
+<path d="M130 206Q93 233 95 267Q125 251 130 206Z" fill="#ddd" stroke="#444" stroke-width="1.5"/>
+<path d="M130 206Q85 211 69 241Q103 243 130 206Z" fill="#fff" stroke="#444" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M130 206Q88 188 60 206Q88 224 130 206Z" fill="#ddd" stroke="#444" stroke-width="1.5"/>
+<path d="M130 206Q103 169 69 171Q85 201 130 206Z" fill="#ddd" stroke="#444" stroke-width="1.5"/>
+<path d="M130 206Q125 161 95 145Q93 179 130 206Z" fill="#fff" stroke="#444" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M130 206Q148 164 130 136Q112 164 130 206Z" fill="#ddd" stroke="#444" stroke-width="1.5"/>
+<path d="M130 206Q167 179 165 145Q135 161 130 206Z" fill="#ddd" stroke="#444" stroke-width="1.5"/>
+<path d="M130 206Q175 201 191 171Q157 169 130 206Z" fill="#ddd" stroke="#444" stroke-width="1.5"/>
+<circle cx="130" cy="206" r="9" fill="#999" stroke="#444"/>
+<text x="130" y="308" font-size="12" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">Message line</text>
+<rect x="28" y="318" width="204" height="30" fill="none" stroke="#444" stroke-width="1.5"/>
+<text x="38" y="338" font-size="12" text-anchor="start" fill="#222" font-family="Arial, sans-serif">+   Write a task</text>
+<rect x="28" y="354" width="64" height="28" fill="none" stroke="#444" stroke-width="1.5"/>
+<text x="60.0" y="373" font-size="12" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">All</text>
+<rect x="98" y="354" width="64" height="28" fill="none" stroke="#444" stroke-width="1.5"/>
+<text x="130.0" y="373" font-size="12" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">Open</text>
+<rect x="168" y="354" width="64" height="28" fill="none" stroke="#444" stroke-width="1.5"/>
+<text x="200.0" y="373" font-size="12" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">Done</text>
+<rect x="28" y="388" width="96" height="28" fill="none" stroke="#444" stroke-width="1.5"/>
+<text x="76.0" y="407" font-size="12" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">Pick one</text>
+<rect x="130" y="388" width="102" height="28" fill="none" stroke="#444" stroke-width="1.5"/>
+<text x="181.0" y="407" font-size="12" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">Sort</text>
+<rect x="28" y="422" width="96" height="28" fill="none" stroke="#444" stroke-width="1.5"/>
+<text x="76.0" y="441" font-size="12" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">Clear done</text>
+<rect x="130" y="422" width="102" height="28" fill="none" stroke="#444" stroke-width="1.5"/>
+<text x="181.0" y="441" font-size="12" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">Sound</text>
+<path d="M28 460L232 460" stroke="#444" stroke-width="1.5"/>
+<rect x="30" y="469" width="14" height="14" fill="none" stroke="#444" stroke-width="1.5"/>
+<text x="52" y="481" font-size="13" text-anchor="start" fill="#222" font-family="Arial, sans-serif">Task text</text>
+<text x="224" y="481" font-size="13" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">x</text>
+<text x="52" y="500" font-size="12" text-anchor="start" fill="#222" font-family="Arial, sans-serif">10 points   2x</text>
+<path d="M28 508L232 508" stroke="#444" stroke-width="1.5"/>
+<rect x="30" y="517" width="14" height="14" fill="#999" stroke="#444" stroke-width="1.5"/>
+<text x="52" y="529" font-size="13" text-anchor="start" fill="#222" font-family="Arial, sans-serif">Task text, done</text>
+<text x="224" y="529" font-size="13" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">x</text>
+<text x="52" y="548" font-size="12" text-anchor="start" fill="#222" font-family="Arial, sans-serif">10 points   2x</text>
+<text x="30" y="576" font-size="12" text-anchor="start" fill="#222" font-family="Arial, sans-serif">Then last 7 days</text>
+<text x="30" y="594" font-size="12" text-anchor="start" fill="#222" font-family="Arial, sans-serif">and badges</text>
 <path d="M206 630L240 596V630Z" fill="#999" stroke="#444" stroke-width="1.5"/>
 <rect x="300" y="40" width="580" height="590" fill="none" stroke="#444" stroke-width="1.5"/>
-<rect x="314" y="54" width="552" height="150" fill="#f1f1f1" stroke="#444" stroke-width="1.5"/>
-<text x="328" y="74" font-size="12" text-anchor="start" fill="#222" font-family="Arial, sans-serif">XP</text>
-<rect x="328" y="80" width="50" height="66" fill="#ddd" stroke="#444" stroke-width="1.5"/>
-<path d="M328 113.0L378 113.0" stroke="#444" stroke-width="1.5"/>
-<text x="353.0" y="124.88" font-size="36.300000000000004" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">0</text>
-<rect x="381" y="80" width="50" height="66" fill="#ddd" stroke="#444" stroke-width="1.5"/>
-<path d="M381 113.0L431 113.0" stroke="#444" stroke-width="1.5"/>
-<text x="406.0" y="124.88" font-size="36.300000000000004" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">0</text>
-<rect x="434" y="80" width="50" height="66" fill="#ddd" stroke="#444" stroke-width="1.5"/>
-<path d="M434 113.0L484 113.0" stroke="#444" stroke-width="1.5"/>
-<text x="459.0" y="124.88" font-size="36.300000000000004" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">0</text>
-<rect x="487" y="80" width="50" height="66" fill="#ddd" stroke="#444" stroke-width="1.5"/>
-<path d="M487 113.0L537 113.0" stroke="#444" stroke-width="1.5"/>
-<text x="512.0" y="124.88" font-size="36.300000000000004" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">0</text>
-<text x="650" y="102" font-size="12" text-anchor="start" fill="#222" font-family="Arial, sans-serif">Level</text>
-<rect x="650" y="108" width="28" height="38" fill="#ddd" stroke="#444" stroke-width="1.5"/>
-<path d="M650 127.0L678 127.0" stroke="#444" stroke-width="1.5"/>
-<text x="664.0" y="133.84" font-size="20.900000000000002" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">0</text>
-<rect x="681" y="108" width="28" height="38" fill="#ddd" stroke="#444" stroke-width="1.5"/>
-<path d="M681 127.0L709 127.0" stroke="#444" stroke-width="1.5"/>
-<text x="695.0" y="133.84" font-size="20.900000000000002" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">0</text>
-<text x="720" y="102" font-size="12" text-anchor="start" fill="#222" font-family="Arial, sans-serif">Streak</text>
-<rect x="720" y="108" width="28" height="38" fill="#ddd" stroke="#444" stroke-width="1.5"/>
-<path d="M720 127.0L748 127.0" stroke="#444" stroke-width="1.5"/>
-<text x="734.0" y="133.84" font-size="20.900000000000002" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">0</text>
-<rect x="751" y="108" width="28" height="38" fill="#ddd" stroke="#444" stroke-width="1.5"/>
-<path d="M751 127.0L779 127.0" stroke="#444" stroke-width="1.5"/>
-<text x="765.0" y="133.84" font-size="20.900000000000002" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">0</text>
-<text x="790" y="102" font-size="12" text-anchor="start" fill="#222" font-family="Arial, sans-serif">Today</text>
-<rect x="790" y="108" width="28" height="38" fill="#ddd" stroke="#444" stroke-width="1.5"/>
-<path d="M790 127.0L818 127.0" stroke="#444" stroke-width="1.5"/>
-<text x="804.0" y="133.84" font-size="20.900000000000002" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">0</text>
-<rect x="821" y="108" width="28" height="38" fill="#ddd" stroke="#444" stroke-width="1.5"/>
-<path d="M821 127.0L849 127.0" stroke="#444" stroke-width="1.5"/>
-<text x="835.0" y="133.84" font-size="20.900000000000002" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">0</text>
-<rect x="328" y="160" width="430" height="8" fill="#ddd" stroke="#444" stroke-width="1.5"/>
-<text x="852" y="169" font-size="12" text-anchor="end" fill="#222" font-family="Arial, sans-serif">to next level</text>
-<text x="328" y="192" font-size="12" text-anchor="start" fill="#222" font-family="Arial, sans-serif">Message line</text>
-<rect x="314" y="216" width="370" height="32" fill="none" stroke="#444" stroke-width="1.5"/>
-<text x="326" y="237" font-size="13" text-anchor="start" fill="#222" font-family="Arial, sans-serif">+   Write a task</text>
-<rect x="314" y="256" width="36" height="28" fill="none" stroke="#444" stroke-width="1.5"/>
-<text x="332.0" y="275" font-size="12" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">All</text>
-<rect x="356" y="256" width="44" height="28" fill="none" stroke="#444" stroke-width="1.5"/>
-<text x="378.0" y="275" font-size="12" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">Open</text>
-<rect x="406" y="256" width="44" height="28" fill="none" stroke="#444" stroke-width="1.5"/>
-<text x="428.0" y="275" font-size="12" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">Done</text>
-<rect x="456" y="256" width="66" height="28" fill="none" stroke="#444" stroke-width="1.5"/>
-<text x="489.0" y="275" font-size="12" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">Pick one</text>
-<rect x="528" y="256" width="50" height="28" fill="none" stroke="#444" stroke-width="1.5"/>
-<text x="553.0" y="275" font-size="12" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">Sort</text>
-<rect x="584" y="256" width="46" height="28" fill="none" stroke="#444" stroke-width="1.5"/>
-<text x="607.0" y="275" font-size="12" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">Clear</text>
-<rect x="636" y="256" width="48" height="28" fill="none" stroke="#444" stroke-width="1.5"/>
-<text x="660.0" y="275" font-size="12" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">Sound</text>
-<rect x="314" y="294" width="370" height="32" fill="none" stroke="#444" stroke-width="1.5"/>
-<rect x="323" y="303" width="14" height="14" fill="none" stroke="#444" stroke-width="1.5"/>
-<text x="348" y="315" font-size="13" text-anchor="start" fill="#222" font-family="Arial, sans-serif">Task text</text>
-<text x="598" y="315" font-size="13" text-anchor="start" fill="#222" font-family="Arial, sans-serif">2x</text>
-<rect x="622" y="300" width="30" height="20" fill="#ddd" stroke="#444" stroke-width="1.5"/>
-<text x="637" y="315" font-size="12" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">10</text>
-<text x="669" y="315" font-size="13" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">x</text>
-<rect x="314" y="330" width="370" height="32" fill="none" stroke="#444" stroke-width="1.5"/>
-<rect x="323" y="339" width="14" height="14" fill="#999" stroke="#444" stroke-width="1.5"/>
-<text x="348" y="351" font-size="13" text-anchor="start" fill="#222" font-family="Arial, sans-serif">Task text</text>
-<text x="598" y="351" font-size="13" text-anchor="start" fill="#222" font-family="Arial, sans-serif">2x</text>
-<rect x="622" y="336" width="30" height="20" fill="#ddd" stroke="#444" stroke-width="1.5"/>
-<text x="637" y="351" font-size="12" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">10</text>
-<text x="669" y="351" font-size="13" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">x</text>
-<rect x="314" y="366" width="370" height="32" fill="none" stroke="#444" stroke-width="1.5"/>
-<rect x="323" y="375" width="14" height="14" fill="none" stroke="#444" stroke-width="1.5"/>
-<text x="348" y="387" font-size="13" text-anchor="start" fill="#222" font-family="Arial, sans-serif">Task text</text>
-<text x="598" y="387" font-size="13" text-anchor="start" fill="#222" font-family="Arial, sans-serif">2x</text>
-<rect x="622" y="372" width="30" height="20" fill="#ddd" stroke="#444" stroke-width="1.5"/>
-<text x="637" y="387" font-size="12" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">10</text>
-<text x="669" y="387" font-size="13" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">x</text>
-<rect x="314" y="402" width="370" height="32" fill="none" stroke="#444" stroke-width="1.5"/>
-<rect x="323" y="411" width="14" height="14" fill="none" stroke="#444" stroke-width="1.5"/>
-<text x="348" y="423" font-size="13" text-anchor="start" fill="#222" font-family="Arial, sans-serif">Task text</text>
-<text x="598" y="423" font-size="13" text-anchor="start" fill="#222" font-family="Arial, sans-serif">2x</text>
-<rect x="622" y="408" width="30" height="20" fill="#ddd" stroke="#444" stroke-width="1.5"/>
-<text x="637" y="423" font-size="12" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">10</text>
-<text x="669" y="423" font-size="13" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">x</text>
-<rect x="314" y="438" width="370" height="32" fill="none" stroke="#444" stroke-width="1.5"/>
-<rect x="323" y="447" width="14" height="14" fill="none" stroke="#444" stroke-width="1.5"/>
-<text x="348" y="459" font-size="13" text-anchor="start" fill="#222" font-family="Arial, sans-serif">Task text</text>
-<text x="598" y="459" font-size="13" text-anchor="start" fill="#222" font-family="Arial, sans-serif">2x</text>
-<rect x="622" y="444" width="30" height="20" fill="#ddd" stroke="#444" stroke-width="1.5"/>
-<text x="637" y="459" font-size="12" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">10</text>
-<text x="669" y="459" font-size="13" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">x</text>
-<text x="700" y="228" font-size="13" text-anchor="start" fill="#222" font-family="Arial, sans-serif" font-weight="bold">Last 7 days</text>
-<rect x="700" y="236" width="166" height="62" fill="none" stroke="#444" stroke-width="1.5"/>
-<rect x="708.0" y="288" width="16.428571428571427" height="4" fill="#ddd" stroke="#444" stroke-width="1.5"/>
-<rect x="729.4285714285714" y="274" width="16.428571428571427" height="18" fill="#ddd" stroke="#444" stroke-width="1.5"/>
-<rect x="750.8571428571429" y="262" width="16.428571428571427" height="30" fill="#ddd" stroke="#444" stroke-width="1.5"/>
-<rect x="772.2857142857143" y="282" width="16.428571428571427" height="10" fill="#ddd" stroke="#444" stroke-width="1.5"/>
-<rect x="793.7142857142857" y="252" width="16.428571428571427" height="40" fill="#ddd" stroke="#444" stroke-width="1.5"/>
-<rect x="815.1428571428571" y="268" width="16.428571428571427" height="24" fill="#ddd" stroke="#444" stroke-width="1.5"/>
-<rect x="836.5714285714286" y="258" width="16.428571428571427" height="34" fill="#ddd" stroke="#444" stroke-width="1.5"/>
-<text x="700" y="320" font-size="13" text-anchor="start" fill="#222" font-family="Arial, sans-serif" font-weight="bold">Badges</text>
-<rect x="700" y="328" width="166" height="30" fill="#ddd" stroke="#444" stroke-width="1.5"/>
-<text x="708" y="348" font-size="12" text-anchor="start" fill="#222" font-family="Arial, sans-serif">Badge name</text>
-<text x="858" y="348" font-size="12" text-anchor="end" fill="#222" font-family="Arial, sans-serif">Won</text>
-<rect x="700" y="362" width="166" height="30" fill="none" stroke="#444" stroke-width="1.5"/>
-<text x="708" y="382" font-size="12" text-anchor="start" fill="#222" font-family="Arial, sans-serif">Badge name</text>
-<text x="858" y="382" font-size="12" text-anchor="end" fill="#222" font-family="Arial, sans-serif">3/10</text>
-<rect x="700" y="396" width="166" height="30" fill="none" stroke="#444" stroke-width="1.5"/>
-<text x="708" y="416" font-size="12" text-anchor="start" fill="#222" font-family="Arial, sans-serif">Badge name</text>
-<text x="858" y="416" font-size="12" text-anchor="end" fill="#222" font-family="Arial, sans-serif">3/10</text>
-<rect x="700" y="430" width="166" height="30" fill="none" stroke="#444" stroke-width="1.5"/>
-<text x="708" y="450" font-size="12" text-anchor="start" fill="#222" font-family="Arial, sans-serif">Badge name</text>
-<text x="858" y="450" font-size="12" text-anchor="end" fill="#222" font-family="Arial, sans-serif">3/10</text>
-<rect x="700" y="464" width="166" height="30" fill="none" stroke="#444" stroke-width="1.5"/>
-<text x="708" y="484" font-size="12" text-anchor="start" fill="#222" font-family="Arial, sans-serif">Badge name</text>
-<text x="858" y="484" font-size="12" text-anchor="end" fill="#222" font-family="Arial, sans-serif">3/10</text>
-<rect x="700" y="498" width="166" height="30" fill="none" stroke="#444" stroke-width="1.5"/>
-<text x="708" y="518" font-size="12" text-anchor="start" fill="#222" font-family="Arial, sans-serif">Badge name</text>
-<text x="858" y="518" font-size="12" text-anchor="end" fill="#222" font-family="Arial, sans-serif">3/10</text>
+<text x="316" y="60" font-size="12" text-anchor="start" fill="#222" font-family="Arial, sans-serif">XP</text>
+<rect x="316" y="66" width="24" height="36" fill="#ddd" stroke="#444" stroke-width="1.5"/>
+<path d="M316 84.0L340 84.0" stroke="#444" stroke-width="1.5"/>
+<text x="328.0" y="90.48" font-size="19.8" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">0</text>
+<rect x="343" y="66" width="24" height="36" fill="#ddd" stroke="#444" stroke-width="1.5"/>
+<path d="M343 84.0L367 84.0" stroke="#444" stroke-width="1.5"/>
+<text x="355.0" y="90.48" font-size="19.8" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">0</text>
+<rect x="370" y="66" width="24" height="36" fill="#ddd" stroke="#444" stroke-width="1.5"/>
+<path d="M370 84.0L394 84.0" stroke="#444" stroke-width="1.5"/>
+<text x="382.0" y="90.48" font-size="19.8" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">0</text>
+<rect x="397" y="66" width="24" height="36" fill="#ddd" stroke="#444" stroke-width="1.5"/>
+<path d="M397 84.0L421 84.0" stroke="#444" stroke-width="1.5"/>
+<text x="409.0" y="90.48" font-size="19.8" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">0</text>
+<rect x="316" y="110" width="130" height="5" fill="#ddd" stroke="#444" stroke-width="1.5"/>
+<text x="316" y="128" font-size="11" text-anchor="start" fill="#222" font-family="Arial, sans-serif">To next level, petals</text>
+<text x="760" y="60" font-size="12" text-anchor="start" fill="#222" font-family="Arial, sans-serif">Streak</text>
+<rect x="760" y="66" width="18" height="26" fill="#ddd" stroke="#444" stroke-width="1.5"/>
+<path d="M760 79.0L778 79.0" stroke="#444" stroke-width="1.5"/>
+<text x="769.0" y="83.68" font-size="14.3" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">0</text>
+<rect x="781" y="66" width="18" height="26" fill="#ddd" stroke="#444" stroke-width="1.5"/>
+<path d="M781 79.0L799 79.0" stroke="#444" stroke-width="1.5"/>
+<text x="790.0" y="83.68" font-size="14.3" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">0</text>
+<text x="818" y="60" font-size="12" text-anchor="start" fill="#222" font-family="Arial, sans-serif">Today</text>
+<rect x="818" y="66" width="18" height="26" fill="#ddd" stroke="#444" stroke-width="1.5"/>
+<path d="M818 79.0L836 79.0" stroke="#444" stroke-width="1.5"/>
+<text x="827.0" y="83.68" font-size="14.3" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">0</text>
+<rect x="839" y="66" width="18" height="26" fill="#ddd" stroke="#444" stroke-width="1.5"/>
+<path d="M839 79.0L857 79.0" stroke="#444" stroke-width="1.5"/>
+<text x="848.0" y="83.68" font-size="14.3" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">0</text>
+<path d="M316 152L456 152" stroke="#444" stroke-width="1.5"/>
+<rect x="318" y="161" width="14" height="14" fill="none" stroke="#444" stroke-width="1.5"/>
+<text x="340" y="173" font-size="13" text-anchor="start" fill="#222" font-family="Arial, sans-serif">Task text</text>
+<text x="448" y="173" font-size="13" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">x</text>
+<text x="340" y="192" font-size="12" text-anchor="start" fill="#222" font-family="Arial, sans-serif">10 points   2x</text>
+<path d="M724 152L864 152" stroke="#444" stroke-width="1.5"/>
+<rect x="726" y="161" width="14" height="14" fill="#999" stroke="#444" stroke-width="1.5"/>
+<text x="748" y="173" font-size="13" text-anchor="start" fill="#222" font-family="Arial, sans-serif">Task text, done</text>
+<text x="856" y="173" font-size="13" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">x</text>
+<text x="748" y="192" font-size="12" text-anchor="start" fill="#222" font-family="Arial, sans-serif">10 points   2x</text>
+<path d="M316 208L456 208" stroke="#444" stroke-width="1.5"/>
+<rect x="318" y="217" width="14" height="14" fill="#999" stroke="#444" stroke-width="1.5"/>
+<text x="340" y="229" font-size="13" text-anchor="start" fill="#222" font-family="Arial, sans-serif">Task text, done</text>
+<text x="448" y="229" font-size="13" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">x</text>
+<text x="340" y="248" font-size="12" text-anchor="start" fill="#222" font-family="Arial, sans-serif">10 points   2x</text>
+<path d="M724 208L864 208" stroke="#444" stroke-width="1.5"/>
+<rect x="726" y="217" width="14" height="14" fill="none" stroke="#444" stroke-width="1.5"/>
+<text x="748" y="229" font-size="13" text-anchor="start" fill="#222" font-family="Arial, sans-serif">Task text</text>
+<text x="856" y="229" font-size="13" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">x</text>
+<text x="748" y="248" font-size="12" text-anchor="start" fill="#222" font-family="Arial, sans-serif">10 points   2x</text>
+<path d="M316 264L456 264" stroke="#444" stroke-width="1.5"/>
+<rect x="318" y="273" width="14" height="14" fill="none" stroke="#444" stroke-width="1.5"/>
+<text x="340" y="285" font-size="13" text-anchor="start" fill="#222" font-family="Arial, sans-serif">Task text</text>
+<text x="448" y="285" font-size="13" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">x</text>
+<text x="340" y="304" font-size="12" text-anchor="start" fill="#222" font-family="Arial, sans-serif">10 points   2x</text>
+<path d="M724 264L864 264" stroke="#444" stroke-width="1.5"/>
+<rect x="726" y="273" width="14" height="14" fill="#999" stroke="#444" stroke-width="1.5"/>
+<text x="748" y="285" font-size="13" text-anchor="start" fill="#222" font-family="Arial, sans-serif">Task text, done</text>
+<text x="856" y="285" font-size="13" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">x</text>
+<text x="748" y="304" font-size="12" text-anchor="start" fill="#222" font-family="Arial, sans-serif">10 points   2x</text>
+<path d="M456 152L514.3440207253914 138.32000000000002" stroke="#777" stroke-width="1"/>
+<path d="M456 208L502.64 182.0" stroke="#777" stroke-width="1"/>
+<path d="M456 264L514.3440207253914 225.68" stroke="#777" stroke-width="1"/>
+<path d="M724 152L665.6559792746085 138.31999999999996" stroke="#777" stroke-width="1"/>
+<path d="M724 208L677.36 182.0" stroke="#777" stroke-width="1"/>
+<path d="M724 264L665.6559792746086 225.68" stroke="#777" stroke-width="1"/>
+<path d="M590 182L590 330" stroke="#444" stroke-width="3"/>
+<path d="M590 182Q657 211 702 182Q657 153 590 182Z" fill="#ddd" stroke="#444" stroke-width="1.5"/>
+<path d="M590 182Q634 241 687 238Q663 190 590 182Z" fill="#fff" stroke="#444" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M590 182Q598 255 646 279Q649 226 590 182Z" fill="#ddd" stroke="#444" stroke-width="1.5"/>
+<path d="M590 182Q561 249 590 294Q619 249 590 182Z" fill="#ddd" stroke="#444" stroke-width="1.5"/>
+<path d="M590 182Q531 226 534 279Q582 255 590 182Z" fill="#ddd" stroke="#444" stroke-width="1.5"/>
+<path d="M590 182Q517 190 493 238Q546 241 590 182Z" fill="#fff" stroke="#444" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M590 182Q523 153 478 182Q523 211 590 182Z" fill="#ddd" stroke="#444" stroke-width="1.5"/>
+<path d="M590 182Q546 123 493 126Q517 174 590 182Z" fill="#ddd" stroke="#444" stroke-width="1.5"/>
+<path d="M590 182Q582 109 534 85Q531 138 590 182Z" fill="#fff" stroke="#444" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M590 182Q619 115 590 70Q561 115 590 182Z" fill="#ddd" stroke="#444" stroke-width="1.5"/>
+<path d="M590 182Q649 138 646 85Q598 109 590 182Z" fill="#ddd" stroke="#444" stroke-width="1.5"/>
+<path d="M590 182Q663 174 687 126Q634 123 590 182Z" fill="#ddd" stroke="#444" stroke-width="1.5"/>
+<circle cx="590" cy="182" r="15" fill="#999" stroke="#444"/>
+<rect x="460" y="330" width="260" height="30" fill="none" stroke="#444" stroke-width="1.5"/>
+<text x="472" y="350" font-size="13" text-anchor="start" fill="#222" font-family="Arial, sans-serif">+   Write a task</text>
+<rect x="460" y="366" width="82" height="28" fill="none" stroke="#444" stroke-width="1.5"/>
+<text x="501.0" y="385" font-size="12" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">All</text>
+<rect x="548" y="366" width="82" height="28" fill="none" stroke="#444" stroke-width="1.5"/>
+<text x="589.0" y="385" font-size="12" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">Open</text>
+<rect x="636" y="366" width="84" height="28" fill="none" stroke="#444" stroke-width="1.5"/>
+<text x="678.0" y="385" font-size="12" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">Done</text>
+<rect x="460" y="400" width="68" height="28" fill="none" stroke="#444" stroke-width="1.5"/>
+<text x="494.0" y="419" font-size="12" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">Pick one</text>
+<rect x="534" y="400" width="58" height="28" fill="none" stroke="#444" stroke-width="1.5"/>
+<text x="563.0" y="419" font-size="12" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">Sort</text>
+<rect x="598" y="400" width="56" height="28" fill="none" stroke="#444" stroke-width="1.5"/>
+<text x="626.0" y="419" font-size="12" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">Clear</text>
+<rect x="660" y="400" width="60" height="28" fill="none" stroke="#444" stroke-width="1.5"/>
+<text x="690.0" y="419" font-size="12" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">Sound</text>
+<text x="590" y="446" font-size="12" text-anchor="middle" fill="#222" font-family="Arial, sans-serif">Message line</text>
+<text x="316" y="472" font-size="13" text-anchor="start" fill="#222" font-family="Arial, sans-serif" font-weight="bold">Last 7 days</text>
+<rect x="316" y="480" width="150" height="62" fill="none" stroke="#444" stroke-width="1.5"/>
+<rect x="322" y="534" width="15" height="4" fill="#ddd" stroke="#444" stroke-width="1.5"/>
+<rect x="342" y="520" width="15" height="18" fill="#ddd" stroke="#444" stroke-width="1.5"/>
+<rect x="362" y="508" width="15" height="30" fill="#ddd" stroke="#444" stroke-width="1.5"/>
+<rect x="382" y="528" width="15" height="10" fill="#ddd" stroke="#444" stroke-width="1.5"/>
+<rect x="402" y="498" width="15" height="40" fill="#ddd" stroke="#444" stroke-width="1.5"/>
+<rect x="422" y="514" width="15" height="24" fill="#ddd" stroke="#444" stroke-width="1.5"/>
+<rect x="442" y="504" width="15" height="34" fill="#ddd" stroke="#444" stroke-width="1.5"/>
+<text x="490" y="472" font-size="13" text-anchor="start" fill="#222" font-family="Arial, sans-serif" font-weight="bold">Badges</text>
+<rect x="490" y="480" width="164" height="32" fill="#ddd" stroke="#444" stroke-width="1.5"/>
+<text x="498" y="500" font-size="12" text-anchor="start" fill="#222" font-family="Arial, sans-serif">Badge name</text>
+<text x="646" y="500" font-size="12" text-anchor="end" fill="#222" font-family="Arial, sans-serif">Won</text>
+<rect x="660" y="480" width="164" height="32" fill="none" stroke="#444" stroke-width="1.5"/>
+<text x="668" y="500" font-size="12" text-anchor="start" fill="#222" font-family="Arial, sans-serif">Badge name</text>
+<text x="816" y="500" font-size="12" text-anchor="end" fill="#222" font-family="Arial, sans-serif">3/10</text>
+<rect x="490" y="516" width="164" height="32" fill="none" stroke="#444" stroke-width="1.5"/>
+<text x="498" y="536" font-size="12" text-anchor="start" fill="#222" font-family="Arial, sans-serif">Badge name</text>
+<text x="646" y="536" font-size="12" text-anchor="end" fill="#222" font-family="Arial, sans-serif">3/10</text>
+<rect x="660" y="516" width="164" height="32" fill="none" stroke="#444" stroke-width="1.5"/>
+<text x="668" y="536" font-size="12" text-anchor="start" fill="#222" font-family="Arial, sans-serif">Badge name</text>
+<text x="816" y="536" font-size="12" text-anchor="end" fill="#222" font-family="Arial, sans-serif">3/10</text>
+<rect x="490" y="552" width="164" height="32" fill="none" stroke="#444" stroke-width="1.5"/>
+<text x="498" y="572" font-size="12" text-anchor="start" fill="#222" font-family="Arial, sans-serif">Badge name</text>
+<text x="646" y="572" font-size="12" text-anchor="end" fill="#222" font-family="Arial, sans-serif">3/10</text>
+<rect x="660" y="552" width="164" height="32" fill="none" stroke="#444" stroke-width="1.5"/>
+<text x="668" y="572" font-size="12" text-anchor="start" fill="#222" font-family="Arial, sans-serif">Badge name</text>
+<text x="816" y="572" font-size="12" text-anchor="end" fill="#222" font-family="Arial, sans-serif">3/10</text>
 <path d="M846 630L880 596V630Z" fill="#999" stroke="#444" stroke-width="1.5"/>
 </svg>

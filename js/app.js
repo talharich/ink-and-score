@@ -231,7 +231,7 @@
     doc.dataset.mode = mode;
     $("corner").firstChild.textContent = mode === "focus" ? "Score" : "Notebook";
     $("corner").setAttribute("aria-label", mode === "focus" ? "Score, switch to Arcade mode" : "Notebook, switch to Focus mode");
-    document.querySelector('meta[name="theme-color"]').content = mode === "focus" ? "#fbfcf9" : "#0e0b16";
+    document.querySelector('meta[name="theme-color"]').content = mode === "focus" ? "#fbfcf9" : "#0d050b";
   }
 
   function loadFile(tag, attrs) {
@@ -248,13 +248,13 @@
   function loadArcade() {
     if (arcade) return Promise.resolve();
     var css = $("arcade-css") ? null : loadFile("link", { rel: "stylesheet", href: "css/arcade.css", id: "arcade-css" });
-    return Promise.all([css, loadFile("script", { src: "js/arcade.js" })]).then(function () {
+    return Promise.all([css, loadFile("script", { src: "js/flower.js" }), loadFile("script", { src: "js/arcade.js" })]).then(function () {
       arcade = root.InkArcade;
     });
   }
 
   // Both sides turn on a horizontal axis: a notepad page flips up and over,
-  // and so does the flap on a scoreboard. Any key or tap skips the turn.
+  // and so does a digit on the counters. Any key or tap skips the turn.
   function turn(swap) {
     var sheet = $("sheet");
     if (calm() || !sheet.animate) { swap(); return Promise.resolve(); }
@@ -297,7 +297,7 @@
         showMode(to);
         state = Object.assign({}, state, { prefs: Object.assign({}, state.prefs, { mode: to }) });
         Store.save(state);
-        // Counting up waits for reveal(), once the board is facing the reader.
+        // Counting up waits for reveal(), once the page is facing the reader.
         if (to === "arcade") arcade.enter();
         render();
         scrollTo(0, 0);
@@ -306,7 +306,7 @@
       say(to === "arcade" ? "Arcade mode" : "Focus mode");
       if (to === "arcade") arcade.reveal();
     }).catch(function () {
-      toast("The scoreboard could not be loaded. Your list is fine.");
+      toast("Arcade mode could not be loaded. Your list is fine.");
     }).then(function () { turning = null; });
   }
 
@@ -376,7 +376,7 @@
     setPrefs: setPrefs,
     setPriority: setPriority,
     clearDone: clearDone,
-    // Quiet save, used when the scoreboard marks its totals as seen.
+    // Quiet save, used when Arcade marks its totals as seen.
     setGame: function (game) { state = Object.assign({}, state, { game: game }); Store.save(state); }
   };
 
@@ -394,7 +394,7 @@
       state.prefs.mode = "focus";
       showMode("focus");
       render();
-      toast("The scoreboard could not be loaded. Your list is fine.");
+      toast("Arcade mode could not be loaded. Your list is fine.");
     });
   } else {
     showMode("focus");

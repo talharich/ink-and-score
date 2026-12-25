@@ -1,7 +1,8 @@
 /*
- * The scoreboard side. Loaded the first time someone turns the page.
- * It adds a board, controls and stats around the same list, and removes them
- * again on the way back to the notebook.
+ * The Arcade side. Loaded the first time someone turns the page.
+ * It adds a flower, counters, controls and badges around the same list, and
+ * removes them again on the way back to the notebook. The flower is drawn by
+ * flower.js.
  */
 (function (root) {
   "use strict";
@@ -14,6 +15,7 @@
   var picking = 0;
   var audio = null;
   var bannerRun = 0;
+  var flower = null;
 
   function make(html) {
     var t = document.createElement("template");
@@ -131,7 +133,9 @@
       '<section class="board" aria-label="Scoreboard">' +
         '<div class="stats">' + counterHtml("xp", "XP") + counterHtml("level", "Level") +
           counterHtml("streak", "Day streak") + counterHtml("today", "Today, goal " + Game.DAILY_GOAL) + '</div>' +
-        '<div class="climb"><div class="bar"><span></span></div><span class="to-next"></span></div>' +
+        '<div class="climb"><div class="bar"><span></span></div><span class="to-next"></span><span class="petals"></span></div>' +
+        '<canvas class="flower" aria-hidden="true"></canvas>' +
+        '<svg class="leaders" aria-hidden="true"></svg>' +
         '<p class="message"></p>' +
         '<div class="banner" aria-hidden="true"><span></span></div>' +
       '</section>'
@@ -232,7 +236,14 @@
     q(".sound").textContent = state.prefs.sound ? "Sound on" : "Sound off";
     q(".sound").setAttribute("aria-pressed", String(state.prefs.sound));
     q(".blank").hidden = !!q("#list .task");
-    q(".blank").textContent = state.tasks.length ? "Nothing under this filter." : "No tasks yet. Add one to start scoring.";
+    q(".blank").textContent = state.tasks.length ? "Nothing under this filter." : "No tasks yet. Add one and it shows up as the outline of a petal.";
+  }
+
+  // Has to run after the rows are drawn, because lines go from rows to petals.
+  function showFlower() {
+    if (!flower) return;
+    flower.update();
+    q(".petals").textContent = flower.petals() + " of " + root.InkFlower.FULL + " petals";
   }
 
   function message(text) {
@@ -342,11 +353,13 @@
     showNumbers(Object.assign({}, game, { xp: game.seen.xp }), true);
     showSide(game);
     showControls(App.state());
+    flower = root.InkFlower.create(q(".flower"), q(".leaders"));
   }
 
   // Shows what was earned while the notebook side was open.
   function reveal() {
     if (!q(".board")) return;
+    showFlower();
     var state = App.state();
     var fresh = Game.unseen(state.game);
     var newBadges = fresh.badges;
@@ -361,8 +374,8 @@
       if (after > before) wait(App.calm() ? 0 : 1100).then(function () { if (q(".board")) banner("Level " + after); });
     } else {
       message(state.tasks.some(function (t) { return !t.done; })
-        ? "Finish a task for 10 points. Mark it 2× and it pays 20."
-        : "Add a task to get on the board.");
+        ? "Finish a task and its outline turns into a petal."
+        : "Add a task to start the flower.");
     }
     App.setGame(Game.markSeen(state.game));
   }
@@ -373,6 +386,7 @@
     showNumbers(state.game);
     showSide(state.game);
     showControls(state);
+    showFlower();
 
     if (change.type === "add") flash(App.row(change.id));
     if (change.type === "finish") {
@@ -398,6 +412,8 @@
     picking++;
     bannerRun++;
     picked = "";
+    if (flower) flower.stop();
+    flower = null;
     parts.forEach(function (el) { el.remove(); });
     parts = [];
     document.querySelectorAll(".extra").forEach(function (el) { el.remove(); });

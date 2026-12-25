@@ -1,6 +1,6 @@
 # Ink and Score
 
-A task list with two sides. One is a plain ruled notebook page, the other is a stadium scoreboard. Both show the same tasks.
+A task list with two sides. One is a plain ruled notebook page. On the other, your tasks are the petals of a flower. Both show the same tasks.
 
 CS344 Web Engineering, Lab 14 (open ended lab), NUST SEECS, BESE 15B.
 
@@ -14,7 +14,21 @@ The lab gives two sets of requirements that contradict each other. One wants a l
 
 - **Focus** is the default. It is light, quiet and small.
 - **Arcade** adds points, levels, streaks, badges, sorting and sound to the same list. Its files are only downloaded when you turn the page.
-- Points are counted in both modes. In Focus the only sign is the red margin line, which fills up as the next level gets closer. Turn the page and the scoreboard counts up everything you earned.
+- Points are counted in both modes. In Focus the only sign is the red margin line, which fills up as the next level gets closer. Turn the page and the counters run up to everything you earned.
+
+## How the flower works
+
+| In the list | On the flower |
+|---|---|
+| No tasks finished yet | A closed bud on a stem |
+| An open task | A dashed outline of a petal |
+| A finished task | A real petal, which stays after the task is cleared |
+| A new level | One more leaf on the stem |
+| 50 finished tasks | Full bloom. The next one starts a new flower |
+
+With a mouse, petals bend as you pass over them. Pointing at a petal highlights its task, and clicking it ticks the task.
+
+![The flower at 0, 8, 35 and 50 petals](docs/screenshots/flower-stages.png)
 
 ## Run it
 
@@ -38,7 +52,9 @@ Then go to http://localhost:8000.
 | `js/game.js` | Scoring rules |
 | `js/store.js` | Saving to and reading from localStorage |
 | `js/app.js` | The task list and the page turn |
-| `js/arcade.js` | The scoreboard, loaded on demand |
+| `js/arcade.js` | Counters, controls and badges, loaded on demand |
+| `js/flower.js` | Draws the flower and decides which task has which petal |
+| `art/flower.webp` | The petals and the leaf |
 | `tests/rules.test.js` | Tests for the rules and the storage checks |
 | `docs/` | Description document, wireframes and screenshots |
 
@@ -62,4 +78,4 @@ node --test tests/rules.test.js
 
 ## Credits
 
-The scoreboard uses [Barlow Condensed](https://github.com/jpt/barlow) under the SIL Open Font License (`fonts/OFL.txt`).
+Arcade mode uses [Barlow Condensed](https://github.com/jpt/barlow) and [IM Fell Double Pica](https://fonts.google.com/specimen/IM+Fell+Double+Pica) by Igino Marini, both under the SIL Open Font License (`fonts/OFL.txt`).
