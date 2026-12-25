@@ -20,8 +20,7 @@
   var FULL = 50;
   var MOST_OUTLINES = 24;
 
-  // The petals and where they sit. Together they carry one picture of a
-  // chimney plant, so every petal has its own place in the flower.
+  // The petals and where they sit. Each one is shaded for its own place.
   var PIECES = root.InkPetals.list.map(function (p) {
     var wide = 0;
     for (var i = 0; i < p[9].length; i += 2) wide = Math.max(wide, Math.abs(p[9][i]) / 1000);
