@@ -28,7 +28,6 @@
   });
   var LEAF = root.InkPetals.leaf;
   var INNER = PIECES.filter(function (p) { return p.layer === 0; });
-  var SHEATH = PIECES.filter(function (p) { return p.layer === 2; });    // wraps the bud
   var OUTER = PIECES.filter(function (p) { return p.layer === ZOOM.length - 1; });
 
   var art = null;            // promise for the picture and its shadows
@@ -462,7 +461,7 @@
           var angle = shut + apartBy * open;
           pen.save();
           pen.rotate((90 - angle + sway * 0.15 * Math.sin(angle * RAD)) * RAD);
-          petal(layer ? SHEATH[(j * 4 + 3) % SHEATH.length] : INNER[j * 4 % INNER.length], r[1] + (r[2] - r[1]) * open, 0.8, 0);
+          petal(INNER[(j * 4 + layer * 3) % INNER.length], r[1] + (r[2] - r[1]) * open, 0.8, 0);
           pen.restore();
         }
       });
