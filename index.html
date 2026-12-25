@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="focus">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ink and Score</title>
+  <meta name="description" content="A task list that is a plain notebook page on one side and a scoreboard on the other.">
+  <meta name="theme-color" content="#fbfcf9">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <script>
+    // Runs before the first paint. If the last visit ended in Arcade mode, its
+    // files are requested here so the page never shows the wrong side first.
+    // In Focus mode this does nothing and no Arcade file is downloaded.
+    try {
+      if (JSON.parse(localStorage.getItem("ink-and-score")).prefs.mode === "arcade") {
+        document.documentElement.dataset.mode = "arcade";
+        document.write('<link rel="stylesheet" href="css/arcade.css" id="arcade-css">');
+      }
+    } catch (e) { /* first visit, or nothing readable: stay in Focus */ }
+  </script>
+  <script src="js/game.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <main class="sheet" id="sheet">
+    <div class="margin" id="margin" role="img"><span></span></div>
+
+    <header class="top">
+      <h1 class="sr">Ink and Score</h1>
+      <time id="date"></time>
+    </header>
+
+    <form class="add" id="add" autocomplete="off">
+      <button type="submit" aria-label="Add task">+</button>
+      <input id="new" type="text" maxlength="200" aria-label="New task" placeholder="Write a task" enterkeyhint="done">
+    </form>
+
+    <ul class="list" id="list" aria-label="Tasks"></ul>
+
+    <footer class="foot" id="foot">
+      <button type="button" id="left" aria-expanded="false" aria-controls="views"></button>
+      <div id="views" class="views" role="group" aria-label="Show" hidden>
+        <button type="button" data-filter="all">All</button>
+        <button type="button" data-filter="open">Open</button>
+        <button type="button" data-filter="done">Done</button>
+        <button type="button" id="clear">Clear done</button>
+      </div>
+    </footer>
+  </main>
+
+  <button type="button" class="corner" id="corner"><span class="corner-label"></span><span class="fold" aria-hidden="true"></span></button>
+
+  <div class="toast" id="toast" hidden><span id="toast-text"></span> <button type="button" id="undo">Undo</button></div>
+  <p class="sr" id="live" role="status"></p>
+  <noscript><p class="nojs">This task list needs JavaScript to run.</p></noscript>
+</body>
+</html>
